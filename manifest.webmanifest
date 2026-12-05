@@ -1,0 +1,13 @@
+{
+  "name": "Hotel on TV",
+  "short_name": "Hotel TV",
+  "description": "An elegant hotel room welcome display.",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#10151b",
+  "theme_color": "#10151b",
+  "icons": [{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
