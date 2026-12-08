@@ -1,5 +1,6 @@
 'use strict';
 const CACHE = 'neon-velocity-shell-v2';
+const LEGACY_CACHES = new Set(['hotel-on-tv-shell-v1']);
 const CORE = ['./', './index.html', './game.bundle', './manifest.webmanifest', './favicon.svg', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -11,7 +12,9 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('neon-velocity-') && key !== CACHE).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key =>
+      (key.startsWith('neon-velocity-') && key !== CACHE) || LEGACY_CACHES.has(key)
+    ).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
