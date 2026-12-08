@@ -1,13 +1,18 @@
 {
-  "name": "Hotel on TV",
-  "short_name": "Hotel TV",
-  "description": "An elegant hotel room welcome display.",
+  "id": "./",
+  "name": "NEON VELOCITY — Arcade Racing",
+  "short_name": "NEON VELOCITY",
+  "description": "A free original 3D arcade racing game. Play offline after the first visit.",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "any",
-  "background_color": "#10151b",
-  "theme_color": "#10151b",
-  "icons": [{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "./apple-touch-icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
 }

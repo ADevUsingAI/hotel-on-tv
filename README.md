@@ -1,52 +1,57 @@
-# Hotel on TV
+# NEON VELOCITY — Original Arcade Racing PWA
 
-A lightweight, responsive hotel-room welcome display designed for televisions, tablets, and phones. Built with vanilla HTML, CSS, and JavaScript; no framework, build step, account, or external API is required.
+A free, original 3D arcade racing game designed for iPhone Safari and installable PWA use. It is an independent game with fictional cars, original circuits, and its own interface; it does not reuse Asphalt 8 code, branding, vehicles, tracks, or assets.
 
 ## Features
 
-- Premium, low-distraction hotel welcome screen
-- Live local clock and date
-- Configurable hotel name, room number, guest message, checkout time, and footer notice
-- Japanese / English interface toggle
-- Five built-in ambient background themes
-- Large TV-friendly controls and native keyboard / remote focus navigation
-- Ambient clock mode, entered manually or after eight minutes of inactivity
-- Full-screen mode with F11 where supported
-- Local settings persistence using localStorage
-- PWA manifest and offline app-shell service worker
-- Responsive layout for TV, desktop, tablet, and mobile
+- WebGPU-first 3D rendering with a WebGL 2 fallback
+- Eight fictional cars, unlocked through driver level progression
+- Three original circuits with distinct environments and difficulty
+- Five AI rivals, lap racing, positions, race timer, collisions and finish results
+- Acceleration, braking, steering, drift, nitro boost and automatic ramp jumps
+- Career progression, XP, credits, garage, vehicle stats and local save data
+- Touch controls for phones and keyboard controls for desktop
+- Procedural sound effects generated locally with Web Audio
+- Responsive portrait / landscape layouts and PWA install metadata
+- Offline app shell and bundled game data after the first successful online load
+- No account, paid API, external game engine, CDN, or third-party runtime dependency
 
-## Use
+## Play
 
-1. Enable GitHub Pages for the repository, using the main branch and root folder.
-2. Open the published Pages URL on the TV or device browser.
-3. Open Settings to customize the hotel and room details.
-4. Select Ambient for a quiet clock display.
+1. Open the GitHub Pages URL over HTTPS while online for the first time.
+2. Wait for the game to load fully so the service worker can cache the app shell and game bundle.
+3. On iPhone, use Safari's Share menu and choose **Add to Home Screen**.
+4. Once the first load and service-worker installation have completed, reopen it without a network connection.
 
-The page can also be opened directly as index.html. Offline caching requires HTTPS or localhost; opening the file directly does not enable service workers.
+Offline use depends on the browser retaining its PWA cache. Clearing website data or using private browsing can remove or prevent that cache. Career progress is stored separately in the browser's local storage on that device.
 
-## TV and remote controls
+## Controls
 
-- Use the remote's arrow / focus controls to move between buttons.
-- Press OK / Enter to activate a focused button.
-- Press Escape / Back to close settings or leave ambient mode.
-- Press F11 on compatible desktop browsers to toggle full screen.
-- Select Ambient to enter the clock-only screen. Any key or click returns to the home screen.
+| Action | Touch | Keyboard |
+|---|---|---|
+| Accelerate | Right pedal | W / ↑ |
+| Brake | Brake pedal | S / ↓ |
+| Steer | Left / right buttons | A / D or ← / → |
+| Nitro | NITRO button | Space |
+| Drift | DRIFT button | Shift |
+| Pause / resume | Pause control | Escape |
 
-Actual TV-browser key mappings and pop-up policies vary by manufacturer and browser. External entertainment services require an internet connection and may require their own account or sign-in.
+## Graphics and compatibility
 
-## Privacy and limitations
+The game requests WebGPU first and uses WebGL 2 when WebGPU is unavailable or initialization fails. WebGPU availability does not guarantee identical performance on every iPhone; browser version, device thermals, memory pressure, and power mode can affect frame rate. Use the in-game graphics quality setting to reduce load on older or warmer devices.
 
-- Settings are stored only in the current browser's local storage.
-- No analytics, tracking, user accounts, or external data APIs are included.
-- Clock and date use the device's local time zone.
-- The hotel guide button currently displays a front-desk notice; it does not connect to a hotel management system.
-- Weather, live hotel information, room-service ordering, and remote administration are not included because they require a trusted data source or backend.
-- The offline service worker caches the app shell only. External video and music services are not cached.
+The PWA bootstrapper expands game.bundle, a gzip-compressed copy of the self-contained game page, using the browser's DecompressionStream API. This keeps the offline payload compact. The game itself uses no remote assets.
 
-## Files
+## Repository files
 
-- index.html — complete application
-- favicon.svg — application mark
-- manifest.webmanifest — install metadata
-- sw.js — app-shell offline cache
+- index.html — PWA boot page and bundle loader
+- game.bundle — gzip-compressed self-contained game page
+- sw.js — offline cache and navigation fallback
+- manifest.webmanifest — PWA metadata
+- favicon.svg and apple-touch-icon.png — app icons
+
+A separate source ZIP includes the readable, uncompressed game-source.html for direct editing. After editing that source, regenerate game.bundle with gzip before publishing.
+
+## Scope
+
+This is a compact, original browser arcade racer, not a feature-for-feature recreation of a large commercial console/mobile racing title. Realistic licensed car collections, online multiplayer, cloud saves, voice chat, and high-resolution photorealistic asset libraries are not included. The project is free to play and has no in-app purchases.
